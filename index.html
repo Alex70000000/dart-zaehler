@@ -21,7 +21,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#10231d
 <p class="klein">Beim ersten Mal werden rund <span id="mb"></span> MB geladen. Danach geht beides auch ohne Internet.</p></div>
 <div id="balken" hidden><i></i></div><p id="info" role="status"></p></main>
 <script>
-const D={"salz":"MIoM+vguYckvuQ6LAfET/g==","runden":1000000,"iv":"6wLJKxygQHe2yLbE","iv2":"tTYscKsgVaebueQL","probe":"KeU82hPADXS3f93bp2ubiwA+nE4=","groesse":55518595,"teile":["app-7716d114824e-0.bin","app-7716d114824e-1.bin","app-7716d114824e-2.bin"]},$=i=>document.getElementById(i),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),info=t=>$('info').textContent=t;
+const D={"salz":"FHgqdJxKyQ7QUAOC6css3g==","runden":1000000,"iv":"voihnPsfOs4q4dZI","iv2":"hiuNPqMrJFzTLSuL","probe":"j47lGStmTooaF2npSUu10i9k2Jc=","groesse":55518052,"teile":["app-d29dcb7697f8-0.bin","app-d29dcb7697f8-1.bin","app-d29dcb7697f8-2.bin"]},$=i=>document.getElementById(i),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),info=t=>$('info').textContent=t;
 let schluessel,datei;$('mb').textContent=Math.round(D.groesse/1e6);
 const merk=v=>{try{v===undefined?0:v?localStorage.setItem('dart.code',v):localStorage.removeItem('dart.code');return localStorage.getItem('dart.code')}catch{return null}};
 const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');

@@ -1,4 +1,4 @@
-const V='dart-7716d114824e-4d48f1de',L=["./","manifest.webmanifest","logo192.png","logo512.png","logo-rund192.png","logo-rund512.png"],T=["app-7716d114824e-0.bin","app-7716d114824e-1.bin","app-7716d114824e-2.bin"];
+const V='dart-d29dcb7697f8-0a685729',L=["./","manifest.webmanifest","logo192.png","logo512.png","logo-rund192.png","logo-rund512.png"],T=["app-d29dcb7697f8-0.bin","app-d29dcb7697f8-1.bin","app-d29dcb7697f8-2.bin"];
 const hat=async()=>{for(const k of await caches.keys())if(k.startsWith('dart-')&&(await(await caches.open(k)).keys()).some(r=>r.url.endsWith('.bin')))return true};
 self.addEventListener('install',e=>e.waitUntil((async()=>{const alt=await hat(),c=await caches.open(V);await c.addAll(L.map(u=>new Request(u,{cache:'reload'})));if(alt)await c.addAll(T);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('dart-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
