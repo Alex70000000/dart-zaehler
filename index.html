@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Dart-Zähler</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10231d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon192.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 42%,#234a3c 0,#10231d 48%,#0a1813 100%) fixed;color:#f3ead7;font:18px/1.45 "Segoe UI",Roboto,system-ui,sans-serif}
+main{width:min(460px,100%);display:grid;gap:16px;text-align:center;justify-items:center}
+img{width:132px;height:132px;border-radius:50%}h1{font:400 38px/1.1 Georgia,serif;margin:0}p{margin:0}
+form,#tun{width:100%;display:grid;gap:12px}[hidden]{display:none!important}
+input,button{font:inherit;min-height:54px;border-radius:10px;border:1px solid #2f5145;background:#18332a;color:inherit;padding:8px 14px;width:100%}
+input{font-size:23px;text-align:center;letter-spacing:.06em;text-transform:uppercase}input::placeholder{color:#8fa79a}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#d8b46c}.haupt{background:#d8b46c;border-color:#d8b46c;color:#1d1608}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #d8b46c;outline-offset:2px}
+.klein{font-size:16px;color:#b6c8bd}#info{min-height:1.5em}#balken{width:100%;height:8px;border-radius:4px;background:#0007;overflow:hidden}#balken i{display:block;height:100%;background:#d8b46c;transform-origin:left;transform:scaleX(0)}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#10231d}
+</style></head><body>
+<main><img src="icon192.png" alt=""><h1>Dart-Zähler</h1>
+<form id="f"><label for="code">Bitte den Code eingeben, den du bekommen hast.</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><button class="haupt" id="los">Weiter</button></form>
+<div id="tun" hidden><button class="haupt" id="spielen">Jetzt spielen</button><button id="laden">Für den PC herunterladen</button><button id="inst" hidden>Als App installieren</button>
+<p class="klein">Beim ersten Mal werden rund <span id="mb"></span> MB geladen. Danach geht beides auch ohne Internet.</p></div>
+<div id="balken" hidden><i></i></div><p id="info" role="status"></p></main>
+<script>
+const D={"salz":"M8T+8SNS+49t7VK8OdEnqA==","runden":1000000,"iv":"XPkepLwDhxv1g0rb","iv2":"XUX9yd2KpcUviyor","probe":"6CsoJKwgppBEQjB16QC66oTnl9w=","groesse":55243131,"teile":["app-10b6baa1402c-0.bin","app-10b6baa1402c-1.bin","app-10b6baa1402c-2.bin"]},$=i=>document.getElementById(i),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),info=t=>$('info').textContent=t;
+let schluessel,datei;$('mb').textContent=Math.round(D.groesse/1e6);
+const merk=v=>{try{v===undefined?0:v?localStorage.setItem('dart.code',v):localStorage.removeItem('dart.code');return localStorage.getItem('dart.code')}catch{return null}};
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function oeffne(code){
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ab(D.salz),iterations:D.runden},await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+  await crypto.subtle.decrypt({name:'AES-GCM',iv:ab(D.iv2)},k,ab(D.probe));schluessel=k;$('f').hidden=true;$('tun').hidden=false;
+}
+async function hole(){
+  if(datei)return datei;
+  $('balken').hidden=false;const b=new Uint8Array(D.groesse);let n=0;
+  for(const t of D.teile){const r=await fetch(t);if(!r.ok)throw Error();const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;b.set(value,n);n+=value.length;$('balken').firstChild.style.transform=`scaleX(${n/D.groesse})`;info(`Wird geladen: ${Math.round(n/D.groesse*100)} %`)}}
+  if(n!==D.groesse)throw Error();
+  info('Wird vorbereitet …');const klar=await crypto.subtle.decrypt({name:'AES-GCM',iv:ab(D.iv)},schluessel,b);
+  datei=new Blob([await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()],{type:'text/html'});
+  $('balken').hidden=true;info('');navigator.storage?.persist?.().catch(()=>{});return datei;
+}
+const mit=f=>async()=>{const k=[$('spielen'),$('laden')];k.forEach(x=>x.disabled=true);try{f(URL.createObjectURL(await hole()))}catch{$('balken').hidden=true;info('Das Laden hat nicht geklappt. Bitte Internet prüfen und noch einmal drücken.')}k.forEach(x=>x.disabled=false)};
+$('spielen').onclick=mit(u=>{const r=document.createElement('iframe');r.allow='microphone; autoplay; fullscreen; clipboard-write';r.title='Dart-Zähler';r.src=u;document.body.append(r);document.querySelector('main').hidden=true;r.onload=()=>r.contentWindow.focus()});
+$('laden').onclick=mit(u=>{const a=document.createElement('a');a.href=u;a.download='Dart-Zaehler.html';a.click();info('Fertig. Die Datei liegt bei deinen Downloads: „Dart-Zaehler.html“ doppelklicken und spielen.')});
+$('f').onsubmit=async e=>{e.preventDefault();const c=norm($('code').value);if(!c)return;$('los').disabled=true;info('Code wird geprüft …');try{await oeffne(c);merk(c);info('')}catch{info('Dieser Code stimmt nicht. Bitte noch einmal prüfen.');$('code').select()}$('los').disabled=false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('inst').hidden=false;$('inst').onclick=()=>{e.prompt();$('inst').hidden=true}});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+const da=merk();if(da){$('f').hidden=true;info('Einen Moment …');oeffne(da).then(()=>info('')).catch(()=>{merk('');$('f').hidden=false;info('Es gibt einen neuen Code. Bitte neu eingeben.')})}
+</script></body></html>
