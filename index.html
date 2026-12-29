@@ -6,7 +6,7 @@
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}
 body{margin:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 42%,#234a3c 0,#10231d 48%,#0a1813 100%) fixed;color:#f3ead7;font:18px/1.45 "Segoe UI",Roboto,system-ui,sans-serif}
 main{width:min(460px,100%);display:grid;gap:16px;text-align:center;justify-items:center}
-img{width:176px;height:176px;border-radius:28px}h1{font:400 34px/1.1 Marcellus,Georgia,serif;margin:0;color:#d8b46c;letter-spacing:.05em;text-transform:uppercase}p{margin:0}
+img{width:min(280px,40vh);height:auto;border-radius:28px}h1{font:400 34px/1.1 Marcellus,Georgia,serif;margin:0;color:#d8b46c;letter-spacing:.05em;text-transform:uppercase}p{margin:0}
 form,#tun{width:100%;display:grid;gap:12px}[hidden]{display:none!important}
 input,button{font:inherit;min-height:54px;border-radius:10px;border:1px solid #2f5145;background:#18332a;color:inherit;padding:8px 14px;width:100%}
 input{font-size:23px;text-align:center;letter-spacing:.06em;text-transform:uppercase}input::placeholder{color:#8fa79a}
@@ -15,13 +15,13 @@ button{cursor:pointer;font-weight:600}button:hover{border-color:#d8b46c}.haupt{b
 .klein{font-size:16px;color:#b6c8bd}#info{min-height:1.5em}#balken{width:100%;height:8px;border-radius:4px;background:#0007;overflow:hidden}#balken i{display:block;height:100%;background:#d8b46c;transform-origin:left;transform:scaleX(0)}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#10231d}
 </style></head><body>
-<main><img src="logo192.png" alt=""><h1>Steel Stallion</h1>
+<main><img src="logo512.png" alt=""><h1>Steel Stallion</h1>
 <form id="f"><label for="code">Bitte den Code eingeben, den du bekommen hast.</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><button class="haupt" id="los">Weiter</button></form>
 <div id="tun" hidden><button class="haupt" id="spielen">Jetzt spielen</button><button id="laden">Für den PC herunterladen</button><button id="inst" hidden>Als App installieren</button>
 <p class="klein">Beim ersten Mal werden rund <span id="mb"></span> MB geladen. Danach geht beides auch ohne Internet.</p></div>
 <div id="balken" hidden><i></i></div><p id="info" role="status"></p></main>
 <script>
-const D={"salz":"iad15AbqzmmBM+2ddl2rLQ==","runden":1000000,"iv":"w6V0z0cOGpm77YwR","iv2":"aYX/pzKDR1n2YPqH","probe":"6iUK09DzMjcOsmVoeKC1mRCiZ3I=","groesse":55521724,"teile":["app-92370fc57329-0.bin","app-92370fc57329-1.bin","app-92370fc57329-2.bin"]},$=i=>document.getElementById(i),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),info=t=>$('info').textContent=t;
+const D={"salz":"m7MYkO8NN3l0Tg0pe8ZJLQ==","runden":1000000,"iv":"RnkCdRtgTFQcO2/C","iv2":"wIjgR5vXPlSgKeQv","probe":"9oAf/bp6HQhjxeBs9CNsUum2zsQ=","groesse":55627635,"teile":["app-b6ab2388b5a1-0.bin","app-b6ab2388b5a1-1.bin","app-b6ab2388b5a1-2.bin"]},$=i=>document.getElementById(i),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),info=t=>$('info').textContent=t;
 let schluessel,datei;$('mb').textContent=Math.round(D.groesse/1e6);
 const merk=v=>{try{v===undefined?0:v?localStorage.setItem('dart.code',v):localStorage.removeItem('dart.code');return localStorage.getItem('dart.code')}catch{return null}};
 const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
